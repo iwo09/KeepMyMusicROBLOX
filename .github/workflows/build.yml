@@ -1,0 +1,22 @@
+name: Build iOS Dylib
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build RobloxKeepMusic.dylib
+        run: make
+
+      - name: Upload dylib artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: RobloxKeepMusic-dylib
+          path: RobloxKeepMusic.dylib
